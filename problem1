@@ -1,0 +1,18 @@
+# problem1
+
+Answer = [True, False]
+
+def truth_values(p, q):
+    results = [
+        p and q,
+        p or q,
+        p ^ q,
+        (not p) or q,
+        p == q
+    ]
+    return results
+
+for p in Answer:
+    for q in Answer:
+        values = truth_values(p, q)
+        print("p =", p, ", q =", q, " →", values)
