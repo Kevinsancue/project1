@@ -1,0 +1,87 @@
+#Knights and knaves program is here
+def solution(a_claim, b_claim):
+    solutions = []
+    claims = {
+        "knight": ("Knight", "B"),
+        "knave": ("Knave", "B"),
+        "same": ("same", "B"),
+        "different": ("different", "B"),
+    }
+
+    options = [("Knight", "Knight"), ("Knight", "Knave"), ("Knave", "Knight"), ("Knave", "Knave")]
+
+    for a_id, b_id in options:
+        is_consistent = True
+
+        if a_claim in claims:
+            target_identity, other_person = claims[a_claim]
+            is_true_claim = False
+            if target_identity == "Knight":
+                is_true_claim = (b_id == "Knight")
+            elif target_identity == "Knave":
+                is_true_claim = (b_id == "Knave")
+            elif target_identity == "same":
+                is_true_claim = (a_id == b_id)
+            elif target_identity == "different":
+                is_true_claim = (a_id != b_id)
+
+            if (a_id == "Knight" and not is_true_claim) or \
+                    (a_id == "Knave" and is_true_claim):
+                is_consistent = False
+
+        if not is_consistent:
+            continue
+
+        if b_claim in claims:
+            target_identity, other_person = claims[b_claim]
+            is_true_claim = False
+            if target_identity == "Knight":
+                is_true_claim = (a_id == "Knight")
+            elif target_identity == "Knave":
+                is_true_claim = (a_id == "Knave")
+            elif target_identity == "same":
+                is_true_claim = (b_id == a_id)
+            elif target_identity == "different":
+                is_true_claim = (b_id != a_id)
+
+            if (b_id == "Knight" and not is_true_claim) or \
+                    (b_id == "Knave" and is_true_claim):
+                is_consistent = False
+
+        if is_consistent:
+            solutions.append((a_id, b_id))
+
+    if not solutions:
+        print("Unfortunately unsolvable.")
+    else:
+        for a, b in solutions:
+            print(f"Solution: A is a {a} and B is a {b}.")
+
+
+def get_user_input():
+    claims = ["knight", "knave", "same", "different", "none"]
+
+    print("For each person, enter one of the following claims:")
+    print("  - knight: Means the other person is a knight.")
+    print("  - knave: Means the other person is a knave.")
+    print("  - same: claims they are the same type.")
+    print("  - different: claims they are different types.")
+
+    while True:
+        a_claim = input("\nEnter A's claim: ").lower().strip()
+        if a_claim in claims:
+            break
+        print(f"Invalid input. Please choose from {claims}.")
+
+    while True:
+        b_claim = input("Enter B's claim: ").lower().strip()
+        if b_claim in claims:
+            break
+        print(f"Invalid input. Please choose from {claims}.")
+
+    return a_claim, b_claim
+
+
+if __name__ == "__main__":
+    a_claim, b_claim = get_user_input()
+    solution(a_claim, b_claim)
